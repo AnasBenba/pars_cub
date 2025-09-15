@@ -6,13 +6,13 @@
 /*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 14:43:34 by abenba            #+#    #+#             */
-/*   Updated: 2025/07/27 10:05:06 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/15 13:48:35 by abenba           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int get_tex(char **tex)
+int	get_tex(char **tex)
 {
 	if (!ft_strcmp(tex[0], "NO"))
 	{
@@ -41,7 +41,7 @@ int get_tex(char **tex)
 	return (1);
 }
 
-void all_texturs(char *identifier)
+void	all_texturs(char *identifier)
 {
 	if (!ft_strcmp(identifier, "NO"))
 		parse()->no++;
@@ -55,7 +55,9 @@ void all_texturs(char *identifier)
 
 int	check_texturs(char *line)
 {
-	char (**str) = ft_split(line, " ");
+	char	**str;
+
+	str = ft_split(line, " ");
 	if (!str)
 		return (0);
 	if (ft_arrlen(str) != 2)

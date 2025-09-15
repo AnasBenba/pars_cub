@@ -6,20 +6,20 @@
 /*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 15:28:52 by abenba            #+#    #+#             */
-/*   Updated: 2025/07/25 15:29:41 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/15 15:16:05 by abenba           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t ft_arrlen(char **str)
+size_t	ft_arrlen(char **str)
 {
-    size_t i;
+	size_t	i;
 
-    i = 0;
-    while (str[i])
-    {
-        i++;
-    }
-    return (i);
+	i = 0;
+	while (str[i])
+	{
+		i++;
+	}
+	return (i);
 }
