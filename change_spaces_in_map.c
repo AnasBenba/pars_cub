@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   change_spaces_in_map.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 13:24:30 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 15:52:13 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:30 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 int	is_empty(t_queue *q)
 {

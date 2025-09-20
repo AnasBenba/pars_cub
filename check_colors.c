@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_colors.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:41:12 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 13:41:16 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:39 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 void	floor_color(char **str)
 {

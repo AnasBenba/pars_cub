@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   add_colors.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 15:48:32 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 13:30:22 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:20 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 int	count_commas(char *color, int *i)
 {

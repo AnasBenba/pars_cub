@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   add_map_line.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 13:24:05 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 13:31:00 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:25 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 void	add_line(char *line)
 {

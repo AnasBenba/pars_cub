@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   validate_texturs.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 14:43:34 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 13:48:35 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:43:21 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 int	get_tex(char **tex)
 {

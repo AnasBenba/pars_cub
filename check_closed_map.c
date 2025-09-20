@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_closed_map.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 13:24:20 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 13:35:22 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:34 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 int	left(int i, int y)
 {

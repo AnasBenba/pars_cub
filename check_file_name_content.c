@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_file_name_content.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:41:01 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 12:41:02 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:48 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 int	valid_name(char *file, char *extention)
 {

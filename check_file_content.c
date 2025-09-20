@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_file_content.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abenba <abenba@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anas <anas@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 14:13:04 by abenba            #+#    #+#             */
-/*   Updated: 2025/09/15 13:43:05 by abenba           ###   ########.fr       */
+/*   Updated: 2025/09/16 19:42:43 by anas             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub.h"
 
 int	empty_line(char *line)
 {
