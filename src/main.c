@@ -77,7 +77,7 @@ t_cup	*g_game(void)
 
 int is_wall(double x, double y)
 {
-    double radius = 0.3; 
+    double radius = 0.2; 
     int map_x;
     int map_y;
 
