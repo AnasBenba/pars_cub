@@ -23,8 +23,6 @@ void	find_player_position(char **map)
 
 	i = 0;
 	j = 0;
-	// if (!map)
-	// 	return ;
 	while (map[i])
 	{
 		j = 0;
@@ -88,120 +86,186 @@ void load_texture(t_texture *tex, char *path)
     tex->pixels = (int *)mlx_get_data_addr(tex->img, &bpp, &size_line, &endian);
 }
 
-void add_textures(double prepDist, int i, double lineHeight, double drawStart, double drawEnd)
+void	determine_texture(int *tex_num)
 {
-	 int texNum;
-    if (g_game()->info.side == 0)
-    {
-        if (g_game()->info.raydirx > 0)
-            texNum = 2;
-        else
-            texNum = 3;
-    }
-    else
-    {
-        if (g_game()->info.raydiry > 0)
-            texNum = 1;
-        else
-            texNum = 0;
-    }
-
-    t_texture *tex = &g_game()->textures[texNum];
-    double wallX;
-    if (g_game()->info.side == 0)
-        wallX = g_game()->info.py + prepDist * g_game()->info.raydiry;
-    else
-        wallX = g_game()->info.px + prepDist * g_game()->info.raydirx;
-    wallX -= floor(wallX);
-    int texX = (int)(wallX * tex->width);
-    double step = tex->height / lineHeight;
-    double texPos = (drawStart - HEIGHT / 2 + lineHeight / 2) * step;
-	double y = drawStart;
-	double k = drawEnd;
-	double f = 0.0;
-	while (y < drawEnd)
+	if (g_game()->info.side == 0)
 	{
-        int texY = (int)texPos;
-        if (texY < 0) texY = 0;
-        if (texY >= tex->height) texY = tex->height - 1;
-        texPos += step;
+		if (g_game()->info.raydirx > 0)
+			*tex_num = 2;  // EAST
+		else
+			*tex_num = 3;  // WEST
+	}
+	else
+	{
+		if (g_game()->info.raydiry > 0)
+			*tex_num = 1;  // SOUTH  
+		else
+			*tex_num = 0;  // NORTH
+	}
+}
 
-        unsigned int color = tex->pixels[texY * tex->width + texX];
-        pixel_put(i, y, color);
+void	draw_wall_texture(t_texture_params *params, t_texture *tex, int tex_x)
+{
+	double	tex_pos;
+	double	y;
+	double	step;
+	int		tex_y;
+
+	step = tex->height / params->line_height;
+	tex_pos = 0.0;
+	y = params->draw_start;
+	if (tex_x < 0 || tex_x >= tex->width)
+		return;
+	while (y < params->draw_end)
+	{
+		tex_y = (int)tex_pos;
+		if (tex_y < 0)
+			tex_y = 0;
+		if (tex_y >= tex->height)
+			tex_y = tex->height - 1;
+		tex_pos += step;
+		pixel_put(params->i, y, tex->pixels[tex_y * tex->width + tex_x]);
 		y++;
-    }
+	}
+}
+
+void	draw_floor_ceiling(t_texture_params *params)
+{
+	double	k;
+	double	f;
+
+	k = params->draw_end;
+	f = 0.0;
 	while (k < HEIGHT)
 	{
-        pixel_put(i, k, content()->floor_color);
+		pixel_put(params->i, k, content()->floor_color);
 		k++;
 	}
-	while (f < drawStart)
+	while (f < params->draw_start)
 	{
-        pixel_put(i, f, content()->ceiling_color);
-		f++;	
+		pixel_put(params->i, f, content()->ceiling_color);
+		f++;
 	}
+}
+
+void	calculate_wall_x(double prep_dist, t_texture *tex, int *tex_x)
+{
+	double	wall_x;
+
+	if (g_game()->info.side == 0)
+		wall_x = g_game()->info.py + prep_dist * g_game()->info.raydiry;
+	else
+		wall_x = g_game()->info.px + prep_dist * g_game()->info.raydirx;
+	wall_x -= floor(wall_x);
+	*tex_x = (int)(wall_x * tex->width);
+}
+
+void	add_textures(t_texture_params *params)
+{
+	int			tex_num;
+	t_texture	*tex;
+	int			tex_x;
+
+	determine_texture(&tex_num);
+	tex = &g_game()->textures[tex_num];
+	calculate_wall_x(params->prep_dist, tex, &tex_x);
+	draw_wall_texture(params, tex, tex_x);
+	draw_floor_ceiling(params);
+}
+
+void	calculate_line_height(double *line_height, double *draw_start,
+			double *draw_end)
+{
+	double	perp_dist;
+	double	angle_diff;
+	double	corrected_dist;
+
+	if (g_game()->info.side == 0)
+		perp_dist = (g_game()->info.sideDistx - g_game()->info.delta_x);
+	else
+		perp_dist = (g_game()->info.sideDisty - g_game()->info.delta_y);
+	angle_diff = (g_game()->info.ray_angle - g_game()->info.angle)
+		* (M_PI / 180);
+	corrected_dist = perp_dist * cos(angle_diff);
+	*line_height = HEIGHT / corrected_dist;
+	*draw_start = -*line_height / 2 + HEIGHT / 2;
+	*draw_end = *line_height / 2 + HEIGHT / 2;
+	// if (*draw_start < 0)
+	// 	*draw_start = 0;
+	if (*draw_end >= HEIGHT)
+		*draw_end = HEIGHT - 1;
 }
 
 void	draw_wall(int i)
 {
-	double drawStart;
-	double drawEnd;
-	double lineHeight;
-	double perpDist;
-	double angle_diff;
-	double correctedDist;
+	double			line_height;
+	double			draw_start;
+	double			draw_end;
+	t_texture_params	params;
+
 	if (g_game()->info.side == 0)
-		perpDist = (g_game()->info.sideDistx - g_game()->info.delta_x);
+		params.prep_dist = (g_game()->info.sideDistx - g_game()->info.delta_x);
 	else
-		perpDist = (g_game()->info.sideDisty - g_game()->info.delta_y);
-	angle_diff = (g_game()->info.ray_angle - g_game()->info.angle) * (M_PI / 180);
-	correctedDist = perpDist * cos(angle_diff);
-	lineHeight = HEIGHT / correctedDist;
-	drawStart = -lineHeight / 2 + HEIGHT / 2;
-	drawEnd   =  lineHeight / 2 + HEIGHT / 2;
-	if (drawStart < 0) drawStart = 0;
-	if (drawEnd >= HEIGHT) drawEnd = HEIGHT - 1;
-	add_textures(perpDist, i, lineHeight, drawStart, drawEnd);
+		params.prep_dist = (g_game()->info.sideDisty - g_game()->info.delta_y);
+	calculate_line_height(&line_height, &draw_start, &draw_end);
+	params.i = i;
+	params.line_height = line_height;
+	params.draw_start = draw_start;
+	params.draw_end = draw_end;
+	add_textures(&params);
 }
 
-
-void draw_gun()
+void	draw_gun_pixel(int screen_x, int screen_y)
 {
-    int orig_x, orig_y;
-    int screen_x, screen_y;
-    int color;
+	int	orig_x;
+	int	orig_y;
+	int	color;
+	int	coords[2];
 
-    int scaled_width = g_game()->gun_width * g_game()->gun_scale;
-    int scaled_height = g_game()->gun_height * g_game()->gun_scale;
-
-	screen_y = 0;
-    
-    while (screen_y < scaled_height)
-    {
-		screen_x = 0;
-        while (screen_x < scaled_width)
-        {
-            orig_x = screen_x / g_game()->gun_scale;
-            orig_y = screen_y / g_game()->gun_scale;
-            if (orig_x < g_game()->gun_width && orig_y < g_game()->gun_height)
-            {
-                color = g_game()->gun_pixels[orig_y * g_game()->gun_width + orig_x];
-                if ((color & 0x00FFFFFF) != 0)
-                {
-                    int final_x = g_game()->gun_x + screen_x;
-                    int final_y = g_game()->gun_y + screen_y;
-                    if (final_x >= 0 && final_x < WIDTH && final_y >= 0 && final_y < HEIGHT)
-                    {
-                        pixel_put(final_x, final_y, color);
-                    }
-                }
-            }
-			screen_x++;
-        }
-		screen_y++;
-    }
+	orig_x = screen_x / g_game()->gun_scale;
+	orig_y = screen_y / g_game()->gun_scale;
+	if (orig_x < g_game()->gun_width && orig_y < g_game()->gun_height)
+	{
+		color = g_game()->gun_pixels[orig_y * g_game()->gun_width + orig_x];
+		if ((color & 0x00FFFFFF) != 0)
+		{
+			coords[0] = g_game()->gun_x + screen_x;
+			coords[1] = g_game()->gun_y + screen_y;
+			if (coords[0] >= 0 && coords[0] < WIDTH && coords[1] >= 0 && coords[1] < HEIGHT)
+			{
+				pixel_put(coords[0], coords[1], color);
+			}
+		}
+	}
 }
 
+void	draw_gun_column(int screen_y, int scaled_width)
+{
+	int	screen_x;
+
+	screen_x = 0;
+	while (screen_x < scaled_width)
+	{
+		draw_gun_pixel(screen_x, screen_y);
+		screen_x++;
+	}
+}
+
+void	draw_gun(void)
+{
+	int	scaled_width;
+	int	scaled_height;
+	int	screen_y;
+
+	scaled_width = g_game()->gun_width * g_game()->gun_scale;
+	scaled_height = g_game()->gun_height * g_game()->gun_scale;
+	screen_y = 0;
+	while (screen_y < scaled_height)
+	{
+		draw_gun_column(screen_y, scaled_width);
+		screen_y++;
+	}
+}
 
 void	side_step()
 {
@@ -241,51 +305,68 @@ void draw_square(int x, int y, int color)
     }
 }
 
-void draw_minimap()
+void	get_map_size(int *height, int *width)
 {
-    int minimap_center_x = 100;
-    int minimap_center_y = 100;
-    int minimap_radius = 100;
+	*height = 0;
+	*width = 0;
+	while (content()->map[*height] != NULL)
+		(*height)++;
+	if (*height > 0)
+		while (content()->map[0][*width] != '\0')
+			(*width)++;
+}
 
-    int map_height = 0;
-    int map_width = 0;
-    while (content()->map[map_height] != NULL)
-        map_height++;
-    if (map_height > 0)
-        while (content()->map[0][map_width] != '\0')
-            map_width++;
+void	draw_minimap_cell(int map_x, int map_y, t_minimap *mini)
+{
+	int	screen_x;
+	int	screen_y;
 
-    double player_x = g_game()->info.px;
-    double player_y = g_game()->info.py;
-	
-    int grid_radius = minimap_radius / MINIMAP_SCALE;
-	int map_y = player_y - grid_radius;
-	int map_x;
+	if (map_y >= 0 && map_y < mini->map_height && map_x >= 0 && map_x < mini->map_width)
+	{
+		screen_x = mini->center_x + (map_x - mini->player_x) * MINIMAP_SCALE;
+		screen_y = mini->center_y + (map_y - mini->player_y) * MINIMAP_SCALE;
+		if (content()->map[map_y][map_x] == '1')
+			draw_square(screen_x, screen_y, 0xFFFFFF);
+		else if (content()->map[map_y][map_x] == '0' || content()->map[map_y][map_x] == 'N'
+			|| content()->map[map_y][map_x] == 'W' || content()->map[map_y][map_x] == 'S'
+			|| content()->map[map_y][map_x] == 'E' || content()->map[map_y][map_x] == ' ')
+			draw_square(screen_x, screen_y, 0x000000);
+	}
+}
 
-    while (map_y <= player_y + grid_radius)
-    {
-		map_x = player_x - grid_radius;
-        while (map_x <= player_x + grid_radius)
-        {
-            if (map_y >= 0 && map_y < map_height && map_x >= 0 && map_x < map_width)
-            {
-                int screen_x = minimap_center_x + (map_x - player_x) * MINIMAP_SCALE;
-                int screen_y = minimap_center_y + (map_y - player_y) * MINIMAP_SCALE;
+void	draw_minimap_rows(t_minimap *mini)
+{
+	int	map_y;
+	int	map_x;
+	int	grid_radius;
 
-                 if (content()->map[map_y][map_x] == '1') 
-                     draw_square(screen_x, screen_y, 0xFFFFFF);
-                else if (content()->map[map_y][map_x] == '0' || content()->map[map_y][map_x] == 'N' || 
-                        content()->map[map_y][map_x] == 'W' || content()->map[map_y][map_x] == 'S' || 
-                        content()->map[map_y][map_x] == 'E' || content()->map[map_y][map_x] == ' ')
-                    draw_square(screen_x, screen_y, 0x000000);
-            }
+	grid_radius = mini->radius / MINIMAP_SCALE;
+	map_y = mini->player_y - grid_radius;
+	while (map_y <= mini->player_y + grid_radius)
+	{
+		map_x = mini->player_x - grid_radius;
+		while (map_x <= mini->player_x + grid_radius)
+		{
+			draw_minimap_cell(map_x, map_y, mini);
 			map_x++;
-        }
+		}
 		map_y++;
-    }
-    draw_square(minimap_center_x - MINIMAP_SCALE/2, 
-                minimap_center_y - MINIMAP_SCALE/2, 
-                0xFF0000);
+	}
+}
+
+void	draw_minimap(void)
+{
+	t_minimap	mini;
+
+	mini.center_x = 100;
+	mini.center_y = 100;
+	mini.radius = 100;
+	get_map_size(&mini.map_height, &mini.map_width);
+	mini.player_x = g_game()->info.px;
+	mini.player_y = g_game()->info.py;
+	draw_minimap_rows(&mini);
+	draw_square(mini.center_x - MINIMAP_SCALE / 2,
+		mini.center_y - MINIMAP_SCALE / 2, 0xFF0000);
 }
 
 void	cast_ray(int i)

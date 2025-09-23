@@ -106,6 +106,26 @@ typedef struct s_cub
 	float gun_scale;
 } t_cup;
 
+typedef struct s_texture_params
+{
+	double	prep_dist;
+	int		i;
+	double	line_height;
+	double	draw_start;
+	double	draw_end;
+}	t_texture_params;
+
+typedef struct s_minimap
+{
+	int		center_x;
+	int		center_y;
+	int		radius;
+	int		map_height;
+	int		map_width;
+	double	player_x;
+	double	player_y;
+}	t_minimap;
+
 // void	cast_ray();
 
 // void	draw(int wall_height, int col);
