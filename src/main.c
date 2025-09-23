@@ -109,7 +109,7 @@ void    ft_up()
 {
     double NEXTx = g_game()->info.px;
     double NEXTy = g_game()->info.py;
-    double moveSpeed = 0.1;
+    double moveSpeed = 0.2;
     double rad = g_game()->info.angle * M_PI / 180;
     NEXTx += cos(rad) * moveSpeed;
     NEXTy += sin(rad) * moveSpeed;
@@ -125,7 +125,7 @@ void    ft_down()
 {
     double NEXTx = g_game()->info.px;
     double NEXTy = g_game()->info.py;
-    double moveSpeed = 0.1;
+    double moveSpeed = 0.2;
     double rad = g_game()->info.angle * M_PI / 180;
     NEXTx -= cos(rad) * moveSpeed;
     NEXTy -= sin(rad) * moveSpeed;
@@ -142,7 +142,7 @@ void    ft_right()
 {
     double NEXTx = g_game()->info.px;
     double NEXTy = g_game()->info.py;
-    double moveSpeed = 0.1;
+    double moveSpeed = 0.2;
     double rad = (g_game()->info.angle + 90) * M_PI / 180;
     NEXTx += cos(rad) * moveSpeed;
     NEXTy += sin(rad) * moveSpeed;
@@ -159,7 +159,7 @@ void    ft_left()
 {
     double NEXTx = g_game()->info.px;
     double NEXTy = g_game()->info.py;
-    double moveSpeed = 0.1;
+    double moveSpeed = 0.2;
     double rad = (g_game()->info.angle + 90) * M_PI / 180;
     NEXTx -= cos(rad) * moveSpeed;
     NEXTy -= sin(rad) * moveSpeed;
@@ -257,7 +257,7 @@ int moves()
         mlx_put_image_to_window(g_game()->mlx,g_game()->win,g_game()->img,0,0);
     }
     draw_minimap();
-    // draw_gun();
+    draw_gun();
     return 0;
 }
 
@@ -272,10 +272,11 @@ int main(int ac, char **av)
 		error("Error\nInvalid file name or content\n");
 	if (valid_map(av[1]) == 0 || valid_h_w_walls() == 0)
 		error("Error\nInvalid Map\n");
-        
+    
     game_init();
     prepare_data();
     cast_rays();
+    moves();
     mlx_hook(g_game()->win,CROSS,0,ft_close,NULL);
         // mlx_key_hook(g_game()->win,close2,NULL);
     mlx_hook(g_game()->win,2,1L<<0,key_pressed,NULL);
